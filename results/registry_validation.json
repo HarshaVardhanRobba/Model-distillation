@@ -1,0 +1,51 @@
+{
+  "rows": 127,
+  "valid": 127,
+  "invalid": {},
+  "duplicate_questions": [],
+  "by_split": {
+    "train": 60,
+    "val": 30,
+    "test": 9,
+    "spare": 28
+  },
+  "by_kind": {
+    "corpus": 65,
+    "web": 62
+  },
+  "by_bucket": {
+    "easy": 51,
+    "hard": 52,
+    "adversarial": 24
+  },
+  "by_status": {
+    "completed": 127
+  },
+  "split_x_bucket": {
+    "spare/adversarial": 4,
+    "spare/easy": 12,
+    "spare/hard": 12,
+    "test/adversarial": 2,
+    "test/easy": 3,
+    "test/hard": 4,
+    "train/adversarial": 12,
+    "train/easy": 24,
+    "train/hard": 24,
+    "val/adversarial": 6,
+    "val/easy": 12,
+    "val/hard": 12
+  },
+  "with_graphrag_source": 0,
+  "corpus_with_graphrag_source": 0,
+  "findings_per_registry": {
+    "min": 22,
+    "median": 69,
+    "max": 104
+  },
+  "registry_chars": {
+    "min": 9035,
+    "median": 27347,
+    "max": 40410
+  },
+  "total_cost_usd": 1.545
+}
