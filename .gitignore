@@ -10,3 +10,7 @@ wheels/
 .venv
 .env
 /graft
+# Local working data (scraped registries, logs, outputs)
+data/
+outputs/
+.pytest_cache/
