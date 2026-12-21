@@ -31,4 +31,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-llm-as-judge = { path = "C:/dev/LLM-as-judge/LLM as judge", editable = true }
+llm-as-judge = { path = "../LLM-as-judge/LLM as judge", editable = true }
