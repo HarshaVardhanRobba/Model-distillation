@@ -1,0 +1,61 @@
+{
+  "tokenizer": "Qwen/Qwen3-1.7B",
+  "prompt_tokens_exported": {
+    "n": 127,
+    "min": 2800,
+    "median": 6675,
+    "p90": 8232,
+    "p95": 8849,
+    "max": 9414
+  },
+  "prompt_tokens_by_split": {
+    "train": {
+      "n": 60,
+      "min": 3347,
+      "median": 6914,
+      "p90": 8614,
+      "p95": 8849,
+      "max": 9329
+    },
+    "val": {
+      "n": 30,
+      "min": 4394,
+      "median": 6673,
+      "p90": 8001,
+      "p95": 9405,
+      "max": 9414
+    },
+    "test": {
+      "n": 9,
+      "min": 4689,
+      "median": 6675,
+      "p90": 8700,
+      "p95": 8922,
+      "max": 8922
+    },
+    "spare": {
+      "n": 28,
+      "min": 2800,
+      "median": 6058,
+      "p90": 7500,
+      "p95": 7800,
+      "max": 8281
+    }
+  },
+  "prompt_tokens_ci_core_40": {
+    "n": 40,
+    "min": 4283,
+    "median": 7415,
+    "p90": 8397,
+    "p95": 8698,
+    "max": 9911
+  },
+  "report_tokens_mara_reference": {
+    "n": 127,
+    "min": 276,
+    "median": 927,
+    "p90": 1077,
+    "p95": 1178,
+    "max": 1290
+  }
+}
