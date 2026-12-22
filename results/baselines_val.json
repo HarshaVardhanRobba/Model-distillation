@@ -1,0 +1,59 @@
+{
+  "API": {
+    "n_items": 30,
+    "n_judged": 30,
+    "means": {
+      "faithfulness": 1.8,
+      "citation_support": 1.933,
+      "coverage": 2.533,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.0,
+    "render_fail_rate": 0.0,
+    "invalid_ids_per_report": 0.0,
+    "invalid_id_share": 0.0,
+    "truncation_rate": 0.0,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 698,
+    "tokens_per_second": null
+  },
+  "T": {
+    "n_items": 30,
+    "n_judged": 29,
+    "means": {
+      "faithfulness": 1.759,
+      "citation_support": 1.828,
+      "coverage": 2.724,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.033,
+    "render_fail_rate": 0.033,
+    "invalid_ids_per_report": 0.0,
+    "invalid_id_share": 0.0,
+    "truncation_rate": 0.033,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 1245,
+    "tokens_per_second": 554
+  },
+  "S0": {
+    "n_items": 30,
+    "n_judged": 12,
+    "means": {
+      "faithfulness": 1.5,
+      "citation_support": 1.417,
+      "coverage": 2.25,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.033,
+    "render_fail_rate": 0.6,
+    "invalid_ids_per_report": 0.03,
+    "invalid_id_share": 0.003,
+    "truncation_rate": 0.0,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 915,
+    "tokens_per_second": 1007
+  }
+}
