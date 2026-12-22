@@ -20,6 +20,9 @@ p.add_argument("--model_id", required=True)
 p.add_argument("--split", default="val", help="val, test, train, or a comma list: val,test")
 p.add_argument("--samples", type=int, default=1)
 p.add_argument("--temperature", type=float, default=0.0)
+p.add_argument("--top_p", type=float, default=1.0)
+p.add_argument("--limit", type=int, default=0, help="only the first N prompts of each split (pilot runs)")
+p.add_argument("--tag", default="", help="suffix for the pushed config name, e.g. _pilot")
 p.add_argument("--max_tokens", type=int, default=2048)
 p.add_argument("--max_prompt_tokens", type=int, default=10000)
 p.add_argument("--prompts_repo", default="harsha-2025/writer-distill-prompts")
@@ -27,10 +30,13 @@ p.add_argument("--out_repo", default="harsha-2025/writer-distill-eval-outputs")
 a = p.parse_args()
 
 llm = LLM(model=a.model, max_model_len=a.max_prompt_tokens + a.max_tokens, dtype="bfloat16")
-params = SamplingParams(temperature=a.temperature, max_tokens=a.max_tokens, n=a.samples)
+params = SamplingParams(temperature=a.temperature, top_p=a.top_p, max_tokens=a.max_tokens, n=a.samples)
 
 for split in a.split.split(","):
     ds = load_dataset(a.prompts_repo, split=split)
+    if a.limit:
+        step = max(1, len(ds) // a.limit)  # evenly spaced, so the pilot mixes buckets
+        ds = ds.select(range(0, len(ds), step)).select(range(min(a.limit, (len(ds) + step - 1) // step)))
     prompts = [list(map(dict, row)) for row in ds["prompt"]]
     start = time.perf_counter()
     outputs = llm.chat(prompts, params, chat_template_kwargs={"enable_thinking": False})
@@ -49,5 +55,5 @@ for split in a.split.split(","):
     print("think blocks with text:", sum("<think>" in r["raw_text"] and "</think>" in r["raw_text"]
                                           and r["raw_text"].split("</think>")[0].replace("<think>", "").strip() != ""
                                           for r in rows))
-    Dataset.from_list(rows).push_to_hub(a.out_repo, config_name=f"{a.model_id}_{split}", split="train", private=True)
-    print(f"pushed config {a.model_id}_{split} to {a.out_repo}")
+    Dataset.from_list(rows).push_to_hub(a.out_repo, config_name=f"{a.model_id}_{split}{a.tag}", split="train", private=True)
+    print(f"pushed config {a.model_id}_{split}{a.tag} to {a.out_repo}")

@@ -24,6 +24,7 @@ def read(path: Path) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=os.environ.get("HUB_PROMPTS", "harsha-2025/writer-distill-prompts"))
+    ap.add_argument("--promote_spare", type=int, default=0, help="move N spare rows into train (stratified)")
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args()
 
@@ -42,6 +43,20 @@ def main() -> None:
              "registry": c["findings"], "prompt": build_messages(c["findings"]), "api_report": "",
              "test_part": "core", "prompt_tokens": counts[f"core-{c['id']}"]} for c in read(EVAL_SET)]
     splits["test"] = core + new_test
+
+    if args.promote_spare:
+        quota = {"adversarial": 2, "hard": 4, "easy": args.promote_spare - 6}
+        picked = []
+        for bucket, n in quota.items():
+            pool = [r for r in splits["spare"] if r["bucket"] == bucket]
+            pool.sort(key=lambda r: (r["kind"], r["id"]))
+            half = [r for r in pool if r["kind"] == "corpus"][: (n + 1) // 2] + [r for r in pool if r["kind"] == "web"][: n // 2]
+            picked += half
+        ids = {r["id"] for r in picked}
+        assert len(ids) == args.promote_spare, f"picked {len(ids)}"
+        splits["train"] += picked
+        splits["spare"] = [r for r in splits["spare"] if r["id"] not in ids]
+        print("promoted spare ids:", sorted(ids))
 
     questions = {s: {r["question"] for r in rows} for s, rows in splits.items()}
     names = list(questions)
