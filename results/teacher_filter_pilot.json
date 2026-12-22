@@ -1,0 +1,38 @@
+{
+  "config": "T_train_pilot",
+  "prompts": 10,
+  "samples": 20,
+  "samples_passing": 19,
+  "sample_pass_rate": 0.95,
+  "prompts_kept": 10,
+  "prompts_dropped": 0,
+  "sample_drop_reasons": {
+    "not_render_ok": 1,
+    "truncated": 1
+  },
+  "by_kind": {
+    "corpus": {
+      "prompts": 5,
+      "kept": 5
+    },
+    "web": {
+      "prompts": 5,
+      "kept": 5
+    }
+  },
+  "by_bucket": {
+    "easy": {
+      "prompts": 4,
+      "kept": 4
+    },
+    "hard": {
+      "prompts": 4,
+      "kept": 4
+    },
+    "adversarial": {
+      "prompts": 2,
+      "kept": 2
+    }
+  },
+  "dropped_ids": []
+}

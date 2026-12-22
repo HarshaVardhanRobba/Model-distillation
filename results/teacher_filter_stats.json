@@ -1,0 +1,41 @@
+{
+  "config": "T_train",
+  "prompts": 70,
+  "samples": 140,
+  "samples_passing": 133,
+  "sample_pass_rate": 0.95,
+  "prompts_kept": 68,
+  "prompts_dropped": 2,
+  "sample_drop_reasons": {
+    "not_render_ok": 7,
+    "truncated": 5
+  },
+  "by_kind": {
+    "corpus": {
+      "prompts": 35,
+      "kept": 34
+    },
+    "web": {
+      "prompts": 35,
+      "kept": 34
+    }
+  },
+  "by_bucket": {
+    "easy": {
+      "prompts": 28,
+      "kept": 27
+    },
+    "hard": {
+      "prompts": 28,
+      "kept": 27
+    },
+    "adversarial": {
+      "prompts": 14,
+      "kept": 14
+    }
+  },
+  "dropped_ids": [
+    "run_0604933c727a",
+    "run_0725ce88dc56"
+  ]
+}
