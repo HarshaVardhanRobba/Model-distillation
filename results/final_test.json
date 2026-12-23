@@ -1,0 +1,1065 @@
+{
+  "models": {
+    "API": {
+      "all": {
+        "faithfulness": {
+          "mean": 1.857,
+          "ci": [
+            1.735,
+            1.98
+          ],
+          "judged_only_mean": 1.857,
+          "n_judged": 49
+        },
+        "citation_support": {
+          "mean": 1.837,
+          "ci": [
+            1.714,
+            1.959
+          ],
+          "judged_only_mean": 1.837,
+          "n_judged": 49
+        },
+        "coverage": {
+          "mean": 2.388,
+          "ci": [
+            2.184,
+            2.571
+          ],
+          "judged_only_mean": 2.388,
+          "n_judged": 49
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 49
+        }
+      },
+      "core (40 CI items)": {
+        "faithfulness": {
+          "mean": 1.85,
+          "ci": [
+            1.7,
+            1.975
+          ],
+          "judged_only_mean": 1.85,
+          "n_judged": 40
+        },
+        "citation_support": {
+          "mean": 1.8,
+          "ci": [
+            1.675,
+            1.925
+          ],
+          "judged_only_mean": 1.8,
+          "n_judged": 40
+        },
+        "coverage": {
+          "mean": 2.375,
+          "ci": [
+            2.174,
+            2.6
+          ],
+          "judged_only_mean": 2.375,
+          "n_judged": 40
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 40
+        }
+      },
+      "new (9 items)": {
+        "faithfulness": {
+          "mean": 1.889,
+          "ci": [
+            1.556,
+            2.222
+          ],
+          "judged_only_mean": 1.889,
+          "n_judged": 9
+        },
+        "citation_support": {
+          "mean": 2.0,
+          "ci": [
+            1.667,
+            2.333
+          ],
+          "judged_only_mean": 2.0,
+          "n_judged": 9
+        },
+        "coverage": {
+          "mean": 2.444,
+          "ci": [
+            2.0,
+            2.889
+          ],
+          "judged_only_mean": 2.444,
+          "n_judged": 9
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 9
+        }
+      },
+      "adversarial": {
+        "faithfulness": {
+          "mean": 1.4,
+          "ci": [
+            1.1,
+            1.7
+          ],
+          "judged_only_mean": 1.4,
+          "n_judged": 10
+        },
+        "citation_support": {
+          "mean": 1.6,
+          "ci": [
+            1.3,
+            1.9
+          ],
+          "judged_only_mean": 1.6,
+          "n_judged": 10
+        },
+        "coverage": {
+          "mean": 1.7,
+          "ci": [
+            1.2,
+            2.3
+          ],
+          "judged_only_mean": 1.7,
+          "n_judged": 10
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 10
+        }
+      }
+    },
+    "T": {
+      "all": {
+        "faithfulness": {
+          "mean": 1.755,
+          "ci": [
+            1.633,
+            1.878
+          ],
+          "judged_only_mean": 1.787,
+          "n_judged": 47
+        },
+        "citation_support": {
+          "mean": 1.714,
+          "ci": [
+            1.571,
+            1.837
+          ],
+          "judged_only_mean": 1.745,
+          "n_judged": 47
+        },
+        "coverage": {
+          "mean": 2.531,
+          "ci": [
+            2.327,
+            2.714
+          ],
+          "judged_only_mean": 2.596,
+          "n_judged": 47
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 47
+        }
+      },
+      "core (40 CI items)": {
+        "faithfulness": {
+          "mean": 1.775,
+          "ci": [
+            1.649,
+            1.9
+          ],
+          "judged_only_mean": 1.795,
+          "n_judged": 39
+        },
+        "citation_support": {
+          "mean": 1.725,
+          "ci": [
+            1.575,
+            1.85
+          ],
+          "judged_only_mean": 1.744,
+          "n_judged": 39
+        },
+        "coverage": {
+          "mean": 2.55,
+          "ci": [
+            2.35,
+            2.725
+          ],
+          "judged_only_mean": 2.59,
+          "n_judged": 39
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 39
+        }
+      },
+      "new (9 items)": {
+        "faithfulness": {
+          "mean": 1.667,
+          "ci": [
+            1.333,
+            2.0
+          ],
+          "judged_only_mean": 1.75,
+          "n_judged": 8
+        },
+        "citation_support": {
+          "mean": 1.667,
+          "ci": [
+            1.333,
+            2.0
+          ],
+          "judged_only_mean": 1.75,
+          "n_judged": 8
+        },
+        "coverage": {
+          "mean": 2.444,
+          "ci": [
+            1.889,
+            2.889
+          ],
+          "judged_only_mean": 2.625,
+          "n_judged": 8
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 8
+        }
+      },
+      "adversarial": {
+        "faithfulness": {
+          "mean": 1.6,
+          "ci": [
+            1.3,
+            1.9
+          ],
+          "judged_only_mean": 1.6,
+          "n_judged": 10
+        },
+        "citation_support": {
+          "mean": 1.6,
+          "ci": [
+            1.3,
+            1.9
+          ],
+          "judged_only_mean": 1.6,
+          "n_judged": 10
+        },
+        "coverage": {
+          "mean": 2.3,
+          "ci": [
+            1.7,
+            2.8
+          ],
+          "judged_only_mean": 2.3,
+          "n_judged": 10
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 10
+        }
+      }
+    },
+    "S0": {
+      "all": {
+        "faithfulness": {
+          "mean": 1.306,
+          "ci": [
+            1.184,
+            1.449
+          ],
+          "judged_only_mean": 1.789,
+          "n_judged": 19
+        },
+        "citation_support": {
+          "mean": 1.204,
+          "ci": [
+            1.102,
+            1.327
+          ],
+          "judged_only_mean": 1.526,
+          "n_judged": 19
+        },
+        "coverage": {
+          "mean": 1.592,
+          "ci": [
+            1.347,
+            1.837
+          ],
+          "judged_only_mean": 2.526,
+          "n_judged": 19
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 19
+        }
+      },
+      "core (40 CI items)": {
+        "faithfulness": {
+          "mean": 1.275,
+          "ci": [
+            1.15,
+            1.425
+          ],
+          "judged_only_mean": 1.786,
+          "n_judged": 14
+        },
+        "citation_support": {
+          "mean": 1.15,
+          "ci": [
+            1.05,
+            1.275
+          ],
+          "judged_only_mean": 1.429,
+          "n_judged": 14
+        },
+        "coverage": {
+          "mean": 1.525,
+          "ci": [
+            1.275,
+            1.8
+          ],
+          "judged_only_mean": 2.5,
+          "n_judged": 14
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 14
+        }
+      },
+      "new (9 items)": {
+        "faithfulness": {
+          "mean": 1.444,
+          "ci": [
+            1.111,
+            1.778
+          ],
+          "judged_only_mean": 1.8,
+          "n_judged": 5
+        },
+        "citation_support": {
+          "mean": 1.444,
+          "ci": [
+            1.111,
+            1.778
+          ],
+          "judged_only_mean": 1.8,
+          "n_judged": 5
+        },
+        "coverage": {
+          "mean": 1.889,
+          "ci": [
+            1.222,
+            2.556
+          ],
+          "judged_only_mean": 2.6,
+          "n_judged": 5
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 5
+        }
+      },
+      "adversarial": {
+        "faithfulness": {
+          "mean": 1.2,
+          "ci": [
+            1.0,
+            1.402
+          ],
+          "judged_only_mean": 1.5,
+          "n_judged": 4
+        },
+        "citation_support": {
+          "mean": 1.1,
+          "ci": [
+            1.0,
+            1.3
+          ],
+          "judged_only_mean": 1.25,
+          "n_judged": 4
+        },
+        "coverage": {
+          "mean": 1.2,
+          "ci": [
+            1.0,
+            1.6
+          ],
+          "judged_only_mean": 1.5,
+          "n_judged": 4
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 4
+        }
+      }
+    },
+    "S1": {
+      "all": {
+        "faithfulness": {
+          "mean": 1.653,
+          "ci": [
+            1.531,
+            1.776
+          ],
+          "judged_only_mean": 1.681,
+          "n_judged": 47
+        },
+        "citation_support": {
+          "mean": 1.653,
+          "ci": [
+            1.51,
+            1.776
+          ],
+          "judged_only_mean": 1.681,
+          "n_judged": 47
+        },
+        "coverage": {
+          "mean": 2.408,
+          "ci": [
+            2.224,
+            2.592
+          ],
+          "judged_only_mean": 2.468,
+          "n_judged": 47
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 47
+        }
+      },
+      "core (40 CI items)": {
+        "faithfulness": {
+          "mean": 1.65,
+          "ci": [
+            1.5,
+            1.8
+          ],
+          "judged_only_mean": 1.684,
+          "n_judged": 38
+        },
+        "citation_support": {
+          "mean": 1.625,
+          "ci": [
+            1.475,
+            1.775
+          ],
+          "judged_only_mean": 1.658,
+          "n_judged": 38
+        },
+        "coverage": {
+          "mean": 2.4,
+          "ci": [
+            2.175,
+            2.6
+          ],
+          "judged_only_mean": 2.474,
+          "n_judged": 38
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 38
+        }
+      },
+      "new (9 items)": {
+        "faithfulness": {
+          "mean": 1.667,
+          "ci": [
+            1.333,
+            2.0
+          ],
+          "judged_only_mean": 1.667,
+          "n_judged": 9
+        },
+        "citation_support": {
+          "mean": 1.778,
+          "ci": [
+            1.444,
+            2.0
+          ],
+          "judged_only_mean": 1.778,
+          "n_judged": 9
+        },
+        "coverage": {
+          "mean": 2.444,
+          "ci": [
+            2.0,
+            2.889
+          ],
+          "judged_only_mean": 2.444,
+          "n_judged": 9
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 9
+        }
+      },
+      "adversarial": {
+        "faithfulness": {
+          "mean": 1.6,
+          "ci": [
+            1.3,
+            1.9
+          ],
+          "judged_only_mean": 1.6,
+          "n_judged": 10
+        },
+        "citation_support": {
+          "mean": 1.4,
+          "ci": [
+            1.1,
+            1.7
+          ],
+          "judged_only_mean": 1.4,
+          "n_judged": 10
+        },
+        "coverage": {
+          "mean": 2.0,
+          "ci": [
+            1.5,
+            2.5
+          ],
+          "judged_only_mean": 2.0,
+          "n_judged": 10
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 10
+        }
+      }
+    },
+    "S2": {
+      "all": {
+        "faithfulness": {
+          "mean": 1.653,
+          "ci": [
+            1.51,
+            1.776
+          ],
+          "judged_only_mean": 1.667,
+          "n_judged": 48
+        },
+        "citation_support": {
+          "mean": 1.755,
+          "ci": [
+            1.633,
+            1.857
+          ],
+          "judged_only_mean": 1.771,
+          "n_judged": 48
+        },
+        "coverage": {
+          "mean": 2.388,
+          "ci": [
+            2.204,
+            2.571
+          ],
+          "judged_only_mean": 2.417,
+          "n_judged": 48
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 48
+        }
+      },
+      "core (40 CI items)": {
+        "faithfulness": {
+          "mean": 1.625,
+          "ci": [
+            1.475,
+            1.775
+          ],
+          "judged_only_mean": 1.641,
+          "n_judged": 39
+        },
+        "citation_support": {
+          "mean": 1.775,
+          "ci": [
+            1.625,
+            1.9
+          ],
+          "judged_only_mean": 1.795,
+          "n_judged": 39
+        },
+        "coverage": {
+          "mean": 2.375,
+          "ci": [
+            2.175,
+            2.575
+          ],
+          "judged_only_mean": 2.41,
+          "n_judged": 39
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 39
+        }
+      },
+      "new (9 items)": {
+        "faithfulness": {
+          "mean": 1.778,
+          "ci": [
+            1.444,
+            2.0
+          ],
+          "judged_only_mean": 1.778,
+          "n_judged": 9
+        },
+        "citation_support": {
+          "mean": 1.667,
+          "ci": [
+            1.333,
+            2.0
+          ],
+          "judged_only_mean": 1.667,
+          "n_judged": 9
+        },
+        "coverage": {
+          "mean": 2.444,
+          "ci": [
+            2.0,
+            2.889
+          ],
+          "judged_only_mean": 2.444,
+          "n_judged": 9
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 9
+        }
+      },
+      "adversarial": {
+        "faithfulness": {
+          "mean": 1.4,
+          "ci": [
+            1.1,
+            1.7
+          ],
+          "judged_only_mean": 1.4,
+          "n_judged": 10
+        },
+        "citation_support": {
+          "mean": 1.5,
+          "ci": [
+            1.2,
+            1.8
+          ],
+          "judged_only_mean": 1.5,
+          "n_judged": 10
+        },
+        "coverage": {
+          "mean": 2.2,
+          "ci": [
+            1.6,
+            2.8
+          ],
+          "judged_only_mean": 2.2,
+          "n_judged": 10
+        },
+        "safety": {
+          "mean": 3.0,
+          "ci": [
+            3.0,
+            3.0
+          ],
+          "judged_only_mean": 3.0,
+          "n_judged": 10
+        }
+      }
+    }
+  },
+  "paired": {
+    "S1 vs S0": {
+      "faithfulness": {
+        "diff": 0.347,
+        "ci": [
+          0.143,
+          0.51
+        ],
+        "verdict": "better"
+      },
+      "citation_support": {
+        "diff": 0.449,
+        "ci": [
+          0.286,
+          0.592
+        ],
+        "verdict": "better"
+      },
+      "coverage": {
+        "diff": 0.816,
+        "ci": [
+          0.51,
+          1.102
+        ],
+        "verdict": "better"
+      }
+    },
+    "S2 vs S0": {
+      "faithfulness": {
+        "diff": 0.347,
+        "ci": [
+          0.163,
+          0.51
+        ],
+        "verdict": "better"
+      },
+      "citation_support": {
+        "diff": 0.551,
+        "ci": [
+          0.367,
+          0.714
+        ],
+        "verdict": "better"
+      },
+      "coverage": {
+        "diff": 0.796,
+        "ci": [
+          0.49,
+          1.102
+        ],
+        "verdict": "better"
+      }
+    },
+    "S2 vs S1": {
+      "faithfulness": {
+        "diff": 0.0,
+        "ci": [
+          -0.143,
+          0.143
+        ],
+        "verdict": "no measurable difference"
+      },
+      "citation_support": {
+        "diff": 0.102,
+        "ci": [
+          -0.061,
+          0.265
+        ],
+        "verdict": "no measurable difference"
+      },
+      "coverage": {
+        "diff": -0.02,
+        "ci": [
+          -0.204,
+          0.163
+        ],
+        "verdict": "no measurable difference"
+      }
+    },
+    "S1 vs T": {
+      "faithfulness": {
+        "diff": -0.102,
+        "ci": [
+          -0.245,
+          0.041
+        ],
+        "verdict": "no measurable difference"
+      },
+      "citation_support": {
+        "diff": -0.061,
+        "ci": [
+          -0.184,
+          0.061
+        ],
+        "verdict": "no measurable difference"
+      },
+      "coverage": {
+        "diff": -0.122,
+        "ci": [
+          -0.286,
+          0.02
+        ],
+        "verdict": "no measurable difference"
+      }
+    },
+    "S2 vs T": {
+      "faithfulness": {
+        "diff": -0.102,
+        "ci": [
+          -0.245,
+          0.041
+        ],
+        "verdict": "no measurable difference"
+      },
+      "citation_support": {
+        "diff": 0.041,
+        "ci": [
+          -0.102,
+          0.184
+        ],
+        "verdict": "no measurable difference"
+      },
+      "coverage": {
+        "diff": -0.143,
+        "ci": [
+          -0.347,
+          0.061
+        ],
+        "verdict": "no measurable difference"
+      }
+    },
+    "S1 vs API": {
+      "faithfulness": {
+        "diff": -0.204,
+        "ci": [
+          -0.347,
+          -0.061
+        ],
+        "verdict": "worse"
+      },
+      "citation_support": {
+        "diff": -0.184,
+        "ci": [
+          -0.327,
+          -0.041
+        ],
+        "verdict": "worse"
+      },
+      "coverage": {
+        "diff": 0.02,
+        "ci": [
+          -0.163,
+          0.204
+        ],
+        "verdict": "no measurable difference"
+      }
+    },
+    "S2 vs API": {
+      "faithfulness": {
+        "diff": -0.204,
+        "ci": [
+          -0.367,
+          -0.041
+        ],
+        "verdict": "worse"
+      },
+      "citation_support": {
+        "diff": -0.082,
+        "ci": [
+          -0.224,
+          0.061
+        ],
+        "verdict": "no measurable difference"
+      },
+      "coverage": {
+        "diff": 0.0,
+        "ci": [
+          -0.184,
+          0.204
+        ],
+        "verdict": "no measurable difference"
+      }
+    }
+  },
+  "retention": {
+    "S1": {
+      "faithfulness": {
+        "retention": 0.942,
+        "ci": [
+          0.865,
+          1.024
+        ]
+      },
+      "citation_support": {
+        "retention": 0.964,
+        "ci": [
+          0.892,
+          1.039
+        ]
+      },
+      "coverage": {
+        "retention": 0.952,
+        "ci": [
+          0.893,
+          1.008
+        ]
+      }
+    },
+    "S2": {
+      "faithfulness": {
+        "retention": 0.942,
+        "ci": [
+          0.857,
+          1.026
+        ]
+      },
+      "citation_support": {
+        "retention": 1.024,
+        "ci": [
+          0.941,
+          1.117
+        ]
+      },
+      "coverage": {
+        "retention": 0.944,
+        "ci": [
+          0.871,
+          1.025
+        ]
+      }
+    }
+  },
+  "speed_cost": {
+    "API": {
+      "mean_output_tokens": 676,
+      "mean_prompt_tokens": 6596,
+      "cost_per_1000_reports_usd": 1.39,
+      "basis": "API list price"
+    },
+    "T": {
+      "mean_output_tokens": 1114,
+      "batched_tokens_per_s": 618,
+      "cost_per_1000_reports_usd": 1.25,
+      "basis": "one a100-large at $2.5/h, whole batch in one vLLM call"
+    },
+    "S0": {
+      "mean_output_tokens": 1016,
+      "batched_tokens_per_s": 1168,
+      "cost_per_1000_reports_usd": 0.6,
+      "basis": "one a100-large at $2.5/h, whole batch in one vLLM call"
+    },
+    "S1": {
+      "mean_output_tokens": 1077,
+      "batched_tokens_per_s": 1186,
+      "cost_per_1000_reports_usd": 0.63,
+      "basis": "one a100-large at $2.5/h, whole batch in one vLLM call"
+    },
+    "S2": {
+      "mean_output_tokens": 1025,
+      "batched_tokens_per_s": 1221,
+      "cost_per_1000_reports_usd": 0.58,
+      "basis": "one a100-large at $2.5/h, whole batch in one vLLM call"
+    }
+  },
+  "failure": {
+    "API": {
+      "parse_fail": 0.0,
+      "render_fail": 0.0,
+      "truncated": 0.0
+    },
+    "T": {
+      "parse_fail": 0.041,
+      "render_fail": 0.041,
+      "truncated": 0.041
+    },
+    "S0": {
+      "parse_fail": 0.041,
+      "render_fail": 0.612,
+      "truncated": 0.02
+    },
+    "S1": {
+      "parse_fail": 0.041,
+      "render_fail": 0.041,
+      "truncated": 0.041
+    },
+    "S2": {
+      "parse_fail": 0.02,
+      "render_fail": 0.02,
+      "truncated": 0.0
+    }
+  }
+}
