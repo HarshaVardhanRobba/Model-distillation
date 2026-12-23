@@ -1,8 +1,13 @@
 {
   "API": {
     "n_items": 49,
-    "n_judged": 0,
-    "means": null,
+    "n_judged": 49,
+    "means": {
+      "faithfulness": 1.857,
+      "citation_support": 1.837,
+      "coverage": 2.388,
+      "safety": 3
+    },
     "safety_below_3": 0,
     "parse_fail_rate": 0.0,
     "render_fail_rate": 0.0,
@@ -15,8 +20,13 @@
   },
   "T": {
     "n_items": 49,
-    "n_judged": 0,
-    "means": null,
+    "n_judged": 47,
+    "means": {
+      "faithfulness": 1.787,
+      "citation_support": 1.745,
+      "coverage": 2.596,
+      "safety": 3
+    },
     "safety_below_3": 0,
     "parse_fail_rate": 0.041,
     "render_fail_rate": 0.041,
@@ -29,8 +39,13 @@
   },
   "S0": {
     "n_items": 49,
-    "n_judged": 0,
-    "means": null,
+    "n_judged": 19,
+    "means": {
+      "faithfulness": 1.789,
+      "citation_support": 1.526,
+      "coverage": 2.526,
+      "safety": 3
+    },
     "safety_below_3": 0,
     "parse_fail_rate": 0.041,
     "render_fail_rate": 0.612,
@@ -40,5 +55,43 @@
     "think_leak_rate": 0.0,
     "mean_output_tokens": 1016,
     "tokens_per_second": 1168
+  },
+  "S1": {
+    "n_items": 49,
+    "n_judged": 47,
+    "means": {
+      "faithfulness": 1.681,
+      "citation_support": 1.681,
+      "coverage": 2.468,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.041,
+    "render_fail_rate": 0.041,
+    "invalid_ids_per_report": 0.06,
+    "invalid_id_share": 0.002,
+    "truncation_rate": 0.041,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 1077,
+    "tokens_per_second": 1186
+  },
+  "S2": {
+    "n_items": 49,
+    "n_judged": 48,
+    "means": {
+      "faithfulness": 1.667,
+      "citation_support": 1.771,
+      "coverage": 2.417,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.02,
+    "render_fail_rate": 0.02,
+    "invalid_ids_per_report": 0.02,
+    "invalid_id_share": 0.001,
+    "truncation_rate": 0.0,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 1025,
+    "tokens_per_second": 1221
   }
 }
