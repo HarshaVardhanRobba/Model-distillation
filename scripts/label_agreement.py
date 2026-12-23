@@ -32,6 +32,7 @@ def main() -> None:
     ap.add_argument("--labels", type=Path, default=ROOT / "data" / "labeling" / "my_labels.json")
     ap.add_argument("--key", type=Path, default=ROOT / "data" / "labeling" / "key.json")
     ap.add_argument("--judgments", type=Path, default=ROOT / "results" / "judgments_val.jsonl")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "judge_check_small_models.json")
     a = ap.parse_args()
 
     labels = json.loads(a.labels.read_text(encoding="utf-8"))
@@ -43,10 +44,10 @@ def main() -> None:
         if all(c in lab for c in CRITERIA):
             pairs.append((k, key[k]["model_id"], lab, judged[(key[k]["id"], key[k]["model_id"])]))
     result = {"n_labeled": len(pairs), "all": kappas([(h, j) for _, _, h, j in pairs]),
-              "by_model": {m: kappas([(h, j) for _, mm, h, j in pairs if mm == m]) for m in ("S0", "T")
+              "by_model": {m: kappas([(h, j) for _, mm, h, j in pairs if mm == m]) for m in sorted({v["model_id"] for v in key.values()})
                            if any(mm == m for _, mm, _, _ in pairs)}}
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "judge_check_small_models.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    a.out.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
     dis = [(k, m, c, h[c], j[c]) for k, m, h, j in pairs for c in CRITERIA if abs(h[c] - j[c]) >= 1]
     print(f"\n{len(dis)} disagreements (key, model, criterion, you, judge):")

@@ -4,6 +4,7 @@ Writes data/labeling/label_viewer.html (open in a browser; score each report on 
 and data/labeling/key.json (item key -> id, model). Do not open key.json before you finish labeling.
 """
 
+import argparse
 import json
 import random
 import re
@@ -77,16 +78,24 @@ show(0);
 
 
 def main() -> None:
-    prompts = load_prompts("val")
-    pool = {"S0": [], "T": []}
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="val")
+    ap.add_argument("--models", nargs=2, default=["S0", "T"], help="first model fills its quota, the second the rest")
+    ap.add_argument("--first", type=int, default=N_S0, help="reports wanted from the first model")
+    ap.add_argument("--out", type=Path, default=OUT)
+    a = ap.parse_args()
+    out_dir, first, second = a.out, a.models[0], a.models[1]
+    prompts = load_prompts(a.split)
+    pool = {first: [], second: []}
     for model_id in pool:
-        for row in load_outputs(model_id, "val"):
+        for row in load_outputs(model_id, a.split):
             m = check(row["raw_text"], prompts[row["id"]]["registry"], row["finish_reason"])
             if m["render_ok"]:
                 pool[model_id].append((row["id"], model_id, m["report"]))
     rng = random.Random(0)
-    chosen = rng.sample(pool["S0"], min(N_S0, len(pool["S0"])))
-    chosen += rng.sample(pool["T"], N_T + (N_S0 - min(N_S0, len(pool["S0"]))))
+    n_first = min(a.first, len(pool[first]))
+    chosen = rng.sample(pool[first], n_first)
+    chosen += rng.sample(pool[second], 30 - n_first)
     rng.shuffle(chosen)
 
     items, key = [], {}
@@ -95,13 +104,13 @@ def main() -> None:
         p = prompts[item_id]
         items.append({"key": k, "question": p["question"], "report": report, "findings": parse_registry(p["registry"])})
         key[k] = {"id": item_id, "model_id": model_id}
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     data = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
     rubric = json.dumps(RUBRIC.read_text(encoding="utf-8")).replace("<", "\\u003c")
-    (OUT / "label_viewer.html").write_text(PAGE.replace("__DATA__", data).replace("__RUBRIC__", rubric), encoding="utf-8")
-    (OUT / "key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
-    print(f"{len(items)} reports -> {OUT / 'label_viewer.html'}  (S0 {sum(v['model_id'] == 'S0' for v in key.values())}, "
-          f"T {sum(v['model_id'] == 'T' for v in key.values())}; findings parsed per item: "
+    (out_dir / "label_viewer.html").write_text(PAGE.replace("__DATA__", data).replace("__RUBRIC__", rubric), encoding="utf-8")
+    (out_dir / "key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
+    print(f"{len(items)} reports -> {out_dir / 'label_viewer.html'}  ({first} {sum(v['model_id'] == first for v in key.values())}, "
+          f"{second} {sum(v['model_id'] == second for v in key.values())}; findings parsed per item: "
           f"{min(len(i['findings']) for i in items)}-{max(len(i['findings']) for i in items)})")
 
 

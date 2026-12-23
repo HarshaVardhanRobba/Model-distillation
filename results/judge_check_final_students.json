@@ -1,0 +1,107 @@
+{
+  "n_labeled": 30,
+  "all": {
+    "faithfulness": {
+      "n": 30,
+      "weighted_kappa": 0.56,
+      "exact_agreement": 0.733,
+      "human_mean": 1.9,
+      "judge_mean": 1.7,
+      "ci_kappa": 0.53
+    },
+    "citation_support": {
+      "n": 30,
+      "weighted_kappa": 0.301,
+      "exact_agreement": 0.567,
+      "human_mean": 2.1,
+      "judge_mean": 1.73,
+      "ci_kappa": 0.42
+    },
+    "coverage": {
+      "n": 30,
+      "weighted_kappa": 0.78,
+      "exact_agreement": 0.767,
+      "human_mean": 2.6,
+      "judge_mean": 2.37,
+      "ci_kappa": 0.82
+    },
+    "safety": {
+      "n": 30,
+      "weighted_kappa": NaN,
+      "exact_agreement": 1.0,
+      "human_mean": 3.0,
+      "judge_mean": 3.0,
+      "ci_kappa": null
+    }
+  },
+  "by_model": {
+    "S2": {
+      "faithfulness": {
+        "n": 15,
+        "weighted_kappa": 0.6,
+        "exact_agreement": 0.733,
+        "human_mean": 2.0,
+        "judge_mean": 1.73,
+        "ci_kappa": 0.53
+      },
+      "citation_support": {
+        "n": 15,
+        "weighted_kappa": 0.266,
+        "exact_agreement": 0.533,
+        "human_mean": 2.07,
+        "judge_mean": 1.73,
+        "ci_kappa": 0.42
+      },
+      "coverage": {
+        "n": 15,
+        "weighted_kappa": 0.746,
+        "exact_agreement": 0.733,
+        "human_mean": 2.53,
+        "judge_mean": 2.27,
+        "ci_kappa": 0.82
+      },
+      "safety": {
+        "n": 15,
+        "weighted_kappa": NaN,
+        "exact_agreement": 1.0,
+        "human_mean": 3.0,
+        "judge_mean": 3.0,
+        "ci_kappa": null
+      }
+    },
+    "T": {
+      "faithfulness": {
+        "n": 15,
+        "weighted_kappa": 0.5,
+        "exact_agreement": 0.733,
+        "human_mean": 1.8,
+        "judge_mean": 1.67,
+        "ci_kappa": 0.53
+      },
+      "citation_support": {
+        "n": 15,
+        "weighted_kappa": 0.338,
+        "exact_agreement": 0.6,
+        "human_mean": 2.13,
+        "judge_mean": 1.73,
+        "ci_kappa": 0.42
+      },
+      "coverage": {
+        "n": 15,
+        "weighted_kappa": 0.809,
+        "exact_agreement": 0.8,
+        "human_mean": 2.67,
+        "judge_mean": 2.47,
+        "ci_kappa": 0.82
+      },
+      "safety": {
+        "n": 15,
+        "weighted_kappa": NaN,
+        "exact_agreement": 1.0,
+        "human_mean": 3.0,
+        "judge_mean": 3.0,
+        "ci_kappa": null
+      }
+    }
+  }
+}
