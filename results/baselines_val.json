@@ -55,5 +55,43 @@
     "think_leak_rate": 0.0,
     "mean_output_tokens": 915,
     "tokens_per_second": 1007
+  },
+  "S1_lr1e5": {
+    "n_items": 30,
+    "n_judged": 26,
+    "means": {
+      "faithfulness": 1.731,
+      "citation_support": 1.615,
+      "coverage": 2.5,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.1,
+    "render_fail_rate": 0.133,
+    "invalid_ids_per_report": 0.03,
+    "invalid_id_share": 0.001,
+    "truncation_rate": 0.1,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 1176,
+    "tokens_per_second": 1042
+  },
+  "S1_lr2e5": {
+    "n_items": 30,
+    "n_judged": 27,
+    "means": {
+      "faithfulness": 1.741,
+      "citation_support": 1.667,
+      "coverage": 2.556,
+      "safety": 3
+    },
+    "safety_below_3": 0,
+    "parse_fail_rate": 0.067,
+    "render_fail_rate": 0.1,
+    "invalid_ids_per_report": 0.0,
+    "invalid_id_share": 0.0,
+    "truncation_rate": 0.033,
+    "think_leak_rate": 0.0,
+    "mean_output_tokens": 1125,
+    "tokens_per_second": 1021
   }
 }
