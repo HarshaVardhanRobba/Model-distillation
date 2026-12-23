@@ -58,9 +58,12 @@ args = DistillationConfig(
     push_to_hub=not a.no_push,
     hub_model_id=None if a.no_push else a.out,
     hub_private_repo=True,
-    hub_strategy="every_save",
+    hub_strategy="end",  # per-checkpoint pushes also store optimizer state and hit the private storage limit
 )
 trainer = DistillationTrainer(model=a.student, teacher_model=a.teacher, args=args, train_dataset=ds)
 trainer.train()
 if not a.no_push:
+    import torch
+
+    trainer.model.to(torch.bfloat16)  # 3.4 GB on the Hub instead of 6.9 GB in fp32
     trainer.push_to_hub()
