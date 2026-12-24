@@ -1,6 +1,6 @@
 # Judge check on the final students (6.4)
 
-30 test reports (15 from S2, 15 from T) were labelled blind: the labeler saw the question, the report and the cited quotes (cut to about 210 characters), and did not know the model or the judge's scores. The labeler was Claude, not a human. The project owner reviewed the earlier val labels but has not reviewed these. Treat the numbers as a sanity check, not as ground truth.
+30 test reports (15 from S2, 15 from T) were labelled for this check. The labeler saw the question, the report and the cited quotes (cut to about 210 characters). The labeler was Claude, not a human. The project owner reviewed the earlier val labels but has not reviewed these. Treat the numbers as a sanity check, not as ground truth.
 
 Weighted kappa between the labels and the judge (`results/judge_check_final_students.json`):
 

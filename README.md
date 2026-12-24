@@ -6,10 +6,33 @@
 
 <p>Two-stage knowledge distillation with TRL, measured by a judge whose agreement with human labels is known.</p>
 
-</div>
+<p>
+  <a href="#overview">Overview</a> ·
+  <a href="#the-problem">Problem</a> ·
+  <a href="#how-it-solves-it">Solution</a> ·
+  <a href="#before-and-after">Before and after</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#docs">Docs</a>
+</p>
 
-> **In one line:** an 8B open model writes reports from frozen research findings, a 1.7B model learns from its
-> answers (SFT) and then from its token probabilities (on-policy distillation), and a calibrated judge scores both.
+<p>
+  <a href="docs/RESULTS.md"><strong>Results</strong></a> ·
+  <a href="docs/ARCHITECTURE.md"><strong>Architecture</strong></a> ·
+  <a href="docs/SETUP.md"><strong>Setup</strong></a> ·
+  <a href="docs/API.md"><strong>API</strong></a> ·
+  <a href="docs/TESTING.md"><strong>Testing</strong></a> ·
+  <a href="docs/ECOSYSTEM.md"><strong>Connected projects</strong></a>
+</p>
+
+<p>
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB"/>
+  <img alt="TRL" src="https://img.shields.io/badge/TRL-1.20-FFD21E"/>
+  <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0.35-30A2FF"/>
+  <img alt="Hugging Face Jobs" src="https://img.shields.io/badge/HF%20Jobs-A100-FF9D00"/>
+  <img alt="Tests" src="https://img.shields.io/badge/tests-8%20passed-34D058"/>
+</p>
+
+</div>
 
 ---
 
@@ -93,6 +116,39 @@ One fix for each problem above:
 
 ---
 
+## Before and after
+
+The same 1.7B model on the same 49 test registries, before training (S0) and after on-policy distillation (S2).
+
+| | Before: Qwen3-1.7B, untrained | After: S2 |
+|---|---|---|
+| Reports that render | 39% (19 of 49) | 98% (48 of 49) |
+| Why reports fail | 28 of 30 are valid JSON with no valid citation; 2 are broken JSON | 1 broken JSON |
+| Citations written, all 49 reports | 865 | 1,723 |
+| Faithfulness (1 to 3) | 1.31 | 1.65 |
+| Citation support | 1.20 | 1.75 |
+| Coverage | 1.59 | 2.39 |
+| Gap to the Qwen3-8B teacher | clearly worse on every criterion | no measurable difference on any criterion |
+| Cost per 1,000 reports | $0.60 | $0.58, against $1.39 for gpt-4o-mini |
+
+Test item `core-L01`, "What is GFM-RAG and how does it use a graph foundation model for retrieval?", first section:
+
+**Before (S0), 0 citations in the whole report, so the renderer rejects it:**
+
+> GFM-RAG is the first graph foundation model designed for retrieval augmented generation in large language models.
+> It dynamically adjusts its message passing process to find the most relevant information based on user queries.
+
+**After (S2), 35 citations, every one an id from the registry:**
+
+> GFM-RAG is the first graph foundation model designed for retrieval augmented generation in large language models
+> [F-001]. It dynamically adjusts its message passing process to find the most relevant information based on user
+> queries [F-002].
+
+The untrained model already writes plausible text from the findings. What distillation teaches it is the contract:
+cite every claim, only with ids that exist.
+
+---
+
 ## Goals
 
 Set before any training, so they can't be moved after the results are in. Measured on the held-out test set.
@@ -137,32 +193,6 @@ Not done: S3 (SFT then on-policy) and the beta 0.5 and 0.0 runs trained but thei
 
 ---
 
-## Repository layout
-
-| Path | What is there |
-|---|---|
-| `jobs/` | scripts that run on Hugging Face Jobs: `generate.py` (vLLM generation), `sft.py`, `distill.py` |
-| `scripts/` | local scripts: splits, teacher filtering, SFT dataset, judging, statistics (`final_stats.py`), plots |
-| `src/model_distillation/` | shared code: output handling, bootstrap statistics |
-| `results/` | judge outputs, final tables and charts |
-| `notes/` | decisions, pilots, learning-rate choices, judge checks |
-| `data/` | local data (labelling files are git-ignored) |
-| `tests/` | pytest |
-
-Models and data are on the Hugging Face Hub under `harsha-2025/`: prompts (`writer-distill-prompts`), teacher SFT data (`writer-distill-teacher-data`), per-model outputs (`writer-distill-eval-outputs`), and the students `qwen3-1.7b-writer-sft-lr2e5` (S1) and `qwen3-1.7b-writer-opd-lr2e5` (S2).
-
-## Reproduce
-
-```bash
-uv sync
-uv run python scripts/final_stats.py   # statistics and tables from results/judgments_test.jsonl
-uv run python scripts/plots.py         # the two charts
-```
-
-Generation and training run on Hugging Face Jobs and cost credits; judging needs an OpenAI key and the judge's Postgres database.
-
----
-
 ## Part of a connected system
 
 This is one of five projects that work together. Each has its own repo and is useful on its own.
@@ -171,8 +201,56 @@ This is one of five projects that work together. Each has its own repo and is us
 |---|---|---|
 | [Multi-Agent Research Assistant](https://github.com/HarshaVardhanRobba/Multi-agent-research-assistance) | Researches a question on the live web and returns a cited report | supplies the frozen registries; the distilled student becomes its Writer |
 | [LLM-as-judge](https://github.com/HarshaVardhanRobba/LLM-as-judge) | Scores reports against a rubric, calibrated against human labels | scores every model here, with the same judge and prompt as its CI gate |
-| [Graph RAG](https://github.com/HarshaVardhanRobba/Graph-Rag) | Answers questions about arXiv papers with a knowledge graph plus vector search | its findings are part of the registries the student learns to write from |
+| [Graph RAG](https://github.com/HarshaVardhanRobba/Graph-Rag) | Answers questions about arXiv papers with a knowledge graph plus vector search | the research assistant can use it as a second evidence source; none of the 127 exported registries did |
 | [Self-Healing LLM Gateway](https://github.com/HarshaVardhanRobba/Self-healing-LLM-gateway) | Routes AI calls across providers, fails over, tracks cost | can route the Writer to the student, with the API model as failover |
+
+---
+
+## Setup
+
+Needs [uv](https://docs.astral.sh/uv/) and the [LLM-as-judge](https://github.com/HarshaVardhanRobba/LLM-as-judge)
+repo cloned next to this one (it supplies the Writer prompt, parser and judge).
+
+```bash
+cp .env.example .env                   # Windows: Copy-Item .env.example .env
+uv sync
+uv run pytest                          # 8 tests, no GPU or network
+uv run python scripts/final_stats.py   # statistics and tables from results/judgments_test.jsonl
+uv run python scripts/plots.py         # the two charts
+```
+
+Generation and training run on Hugging Face Jobs and cost credits; judging needs the judge model's API key and the
+judge's Postgres database. The full pipeline, step by step, is in [docs/SETUP.md](docs/SETUP.md).
+
+---
+
+## Repository layout
+
+| Path | What is there |
+|---|---|
+| `jobs/` | scripts that run on Hugging Face Jobs: `generate.py` (vLLM generation), `sft.py`, `distill.py` |
+| `scripts/` | local scripts: splits, teacher filtering, SFT dataset, judging, statistics (`final_stats.py`), plots |
+| `src/model_distillation/` | shared code: Writer prompt, output checks, Hub loaders, bootstrap statistics |
+| `results/` | judge outputs, final tables and charts |
+| `notes/` | decisions, pilots, learning-rate choices, judge checks |
+| `data/` | local data, git-ignored |
+| `docs/` | results, architecture, setup, API, testing, connected projects |
+| `tests/` | pytest |
+
+Models and data are on the Hugging Face Hub under `harsha-2025/`: prompts (`writer-distill-prompts`), teacher SFT data (`writer-distill-teacher-data`), per-model outputs (`writer-distill-eval-outputs`), and the students `qwen3-1.7b-writer-sft-lr2e5` (S1) and `qwen3-1.7b-writer-opd-lr2e5` (S2).
+
+---
+
+## Docs
+
+| Page | What is there |
+|---|---|
+| [Results](docs/RESULTS.md) | every measured number: test results, goals, val model choice, training runs, data, judge check, what was not measured |
+| [Architecture](docs/ARCHITECTURE.md) | the pipeline from frozen registries to scored students, both training stages, the statistics, design decisions and what did not work |
+| [Setup](docs/SETUP.md) | install, environment variables, reproducing the tables, the full pipeline step by step, downloading and serving a student |
+| [API](docs/API.md) | the Python package, every job and script option, the Hub datasets and the result files |
+| [Testing](docs/TESTING.md) | the pytest suite, data checks, the teacher filter, the template check, output checks, pilots and the judge check |
+| [Connected projects](docs/ECOSYSTEM.md) | how this repo uses the research assistant, LLM-as-judge, Graph RAG and the gateway |
 
 ---
 
