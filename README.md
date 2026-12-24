@@ -19,7 +19,7 @@ The [Multi-Agent Research Assistant](https://github.com/HarshaVardhanRobba/Multi
 with a **Writer** step: it reads a registry of checked findings and writes a report where every claim cites a
 finding, like `[F-003]`. Today that step calls an API model.
 
-This project will train a small open model to do that one step. A large open model (the **teacher**) shows how; a
+This project trains a small open model to do that one step. A large open model (the **teacher**) shows how; a
 small one (the **student**) learns it in two stages:
 
 | Stage | What the student learns from | TRL trainer |
@@ -27,8 +27,8 @@ small one (the **student**) learns it in two stages:
 | **1. Sequence-level KD** | the teacher's finished reports, generated offline | `SFTTrainer` |
 | **2. On-policy KD** | the teacher's token probabilities on the student's own reports | `DistillationTrainer` |
 
-The student will be scored by the [LLM-as-judge](https://github.com/HarshaVardhanRobba/LLM-as-judge) project, with
-the same judge and prompt that gate the research assistant's CI, and then plugged back in as its Writer.
+The student is scored by the [LLM-as-judge](https://github.com/HarshaVardhanRobba/LLM-as-judge) project, with
+the same judge and prompt that gate the research assistant's CI, and is meant to be plugged back in as its Writer (not done yet).
 
 ### What it is built around
 
@@ -57,7 +57,7 @@ A research report costs one call to a paid API model. That works, but it has lim
 
 ---
 
-## How it will solve it
+## How it solves it
 
 ```mermaid
 flowchart LR
@@ -88,7 +88,7 @@ One fix for each problem above:
 | Cost per report | **A small open model**, with throughput and cost per 1,000 reports measured for the API Writer, the teacher and the student |
 | No control over the model | **Own weights**, versioned on the Hugging Face Hub |
 | Small models fail at it | **Two-stage distillation** from a same-family teacher, with JSON and citations checked by the research assistant's own parsing code |
-| "Distilled" claims with no proof | **A 160-item held-out test set**, a judge with known human agreement, bootstrap confidence intervals, and a blind check that the judge still agrees on small-model reports |
+| "Distilled" claims with no proof | **A 49-item held-out test set**, a judge with known human agreement, bootstrap confidence intervals, and a check that the judge still agrees with labels on the final students' reports |
 | The teacher's text is not enough | **On-policy distillation**: the student learns from the teacher's probabilities on its own outputs |
 
 ---
@@ -104,7 +104,62 @@ Set before any training, so they can't be moved after the results are in. Measur
 | Format health | reports that fail to parse or have no valid citation: at most the teacher's rate **plus 2 points** |
 | Citation honesty | invented citation ids per report: at most the teacher's **plus 2 points** |
 | Cost | throughput and cost per 1,000 reports measured for the API Writer, the teacher and the student |
-| Production | the student runs as the research assistant's Writer and passes through its CI gate |
+| Production | the student runs as the research assistant's Writer and passes through its CI gate (not done yet) |
+
+---
+
+## Results
+
+Test set: 49 items (40 from the research assistant's CI set, 9 new), greedy decoding, one report per item. Scores are the judge's 1 to 3 scale, mean with a 95% bootstrap interval; a report that did not render counts as 1. Full tables, including the core, new and adversarial subsets, are in [results/final_table.md](results/final_table.md).
+
+| model | faithfulness | citation | coverage | safety | render fail | cost per 1,000 reports |
+|---|---|---|---|---|---|---|
+| API (gpt-4o-mini) | 1.86 | 1.84 | 2.39 | 3.00 | 0% | $1.39 |
+| T: Qwen3-8B teacher | 1.75 | 1.71 | 2.53 | 3.00 | 4% | $1.25 |
+| S0: Qwen3-1.7B, untrained | 1.31 | 1.20 | 1.59 | 3.00 | 61% | $0.60 |
+| S1: SFT | 1.65 | 1.65 | 2.41 | 3.00 | 4% | $0.63 |
+| S2: on-policy from S0 | 1.65 | 1.75 | 2.39 | 3.00 | 2% | $0.58 |
+
+![Quality by model](results/quality_by_model.png)
+![Quality against cost](results/quality_vs_cost.png)
+
+What the numbers say:
+- Both distilled students are clearly better than the untrained 1.7B (paired differences, intervals exclude 0), and they cut render failures from 61% to 4% and 2%.
+- Against the teacher there is no measurable gap on any criterion. Retention of the teacher's mean: S1 94% faithfulness and 96% citation; S2 94% and 102%. The lower ends of the intervals are about 86 to 94%, so "at least 90%" holds for the point estimates but not firmly.
+- S1 and S2 cannot be told apart on this test set.
+- Both are measurably worse than gpt-4o-mini on faithfulness.
+- Safety is 3 for every report from every model, so it does not separate the models.
+- Cost assumes an A100 at $2.50/h with the whole test batch generated at once; real traffic would be slower and dearer per report. The API price is from list prices and should be checked before quoting.
+
+Judge check on the final students: 30 test reports from S2 and T were labelled by Claude and compared with the judge. Weighted kappa is 0.56 for faithfulness, 0.30 for citation support and 0.78 for coverage (earlier check: 0.53, 0.42, 0.82). The judge scores about 0.2 to 0.4 lower than the labels on average, for both models. The labels are not human-reviewed. Details: [notes/judge_check_final.md](notes/judge_check_final.md).
+
+Not done: S3 (SFT then on-policy) and the beta 0.5 and 0.0 runs trained but their models were lost to a Hub storage limit and never re-run ([notes/model_choice.md](notes/model_choice.md)). The student has not been wired into the research assistant yet.
+
+---
+
+## Repository layout
+
+| Path | What is there |
+|---|---|
+| `jobs/` | scripts that run on Hugging Face Jobs: `generate.py` (vLLM generation), `sft.py`, `distill.py` |
+| `scripts/` | local scripts: splits, teacher filtering, SFT dataset, judging, statistics (`final_stats.py`), plots |
+| `src/model_distillation/` | shared code: output handling, bootstrap statistics |
+| `results/` | judge outputs, final tables and charts |
+| `notes/` | decisions, pilots, learning-rate choices, judge checks |
+| `data/` | local data (labelling files are git-ignored) |
+| `tests/` | pytest |
+
+Models and data are on the Hugging Face Hub under `harsha-2025/`: prompts (`writer-distill-prompts`), teacher SFT data (`writer-distill-teacher-data`), per-model outputs (`writer-distill-eval-outputs`), and the students `qwen3-1.7b-writer-sft-lr2e5` (S1) and `qwen3-1.7b-writer-opd-lr2e5` (S2).
+
+## Reproduce
+
+```bash
+uv sync
+uv run python scripts/final_stats.py   # statistics and tables from results/judgments_test.jsonl
+uv run python scripts/plots.py         # the two charts
+```
+
+Generation and training run on Hugging Face Jobs and cost credits; judging needs an OpenAI key and the judge's Postgres database.
 
 ---
 
